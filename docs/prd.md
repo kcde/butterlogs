@@ -407,8 +407,8 @@ The first page after sign-in. Everything on it is worked out from data already o
   - **Four counts**, each a link: Recipes · Ingredients · Missing prices · Incomplete recipes. Each has a line under it saying what the number means (15 Dec 2026):
     - Recipes: how many are fully costed ("7 fully costed")
     - Ingredients: how many have a price ("46 priced")
-    - Missing prices: the ingredient's name ("Egg white"); at zero, "Nothing to fix"
-    - Incomplete recipes: the recipe's name ("Salted Caramel Cake"); at zero, "All complete"
+    - Missing prices: the ingredient's name ("Egg white"); with more than one, the first name and how many more ("Egg white and 2 more"); at zero, "Nothing to fix"
+    - Incomplete recipes: the recipe's name ("Salted Caramel Cake"); with more than one, the same way ("Salted Caramel Cake and 1 more"); at zero, "All complete"
     - Missing prices and Incomplete recipes have a small warning icon.
   - **Needs attention:** every ingredient without a price and every deleted ingredient or sub-recipe still used in a recipe, each with its fix ("Add price", "Open recipe"). When there's nothing: "All caught up" (15 Dec 2026).
   - **Recently edited recipes:** the last 3–5, by `updated_at`, with yield and total cost, and a link to all recipes.
@@ -861,7 +861,7 @@ From her sheet's Vanilla Cake and Ingredients tabs (`tests/fixtures/vanilla-cake
 | Markup on the recipe screen | Not a row, for any method; it only shows as the Markup method's percentage. Price, profit, margin and per piece are shown (5 Nov 2026) |
 | Drafts on Home | Not counted and not listed under Recently edited; they stay on the Recipes list (5 Nov 2026) |
 | Side panel on laptop | Always floats over the page with the rest of the window dimmed; the page never narrows. To edit another row she closes the panel first (15 Dec 2026, replacing "narrows from 1,280px; clicking another row switches"; follows the updated design system) |
-| Home details | Each count has a line saying what it means; "All caught up" when nothing needs attention; the checklist has a progress bar (15 Dec 2026, from the updated design system) |
+| Home details | Each count has a line saying what it means (with more than one missing: "Egg white and 2 more"); "All caught up" when nothing needs attention; the checklist has a progress bar (15 Dec 2026, from the updated design system) |
 | Restock on laptop | Opens in the same side panel as the ingredient, replacing it, with a back arrow (no mockup; 5 Nov 2026) |
 | Laptop mockups drawn from the old PRD | Sign-in and the ingredient panel keep email codes and Restock; only the mockups' layout is used (5 Nov 2026) |
 
@@ -874,7 +874,6 @@ From her sheet's Vanilla Cake and Ingredients tabs (`tests/fixtures/vanilla-cake
 | App icon and logo | To design. The name is set in Noto Sans Bold until then |
 | Highlight old prices | Not in the MVP. Later: "updated" turns red after a set time |
 | Swipe down to close sheets | Not in the MVP (close button and tapping outside). Add Vaul if she misses it |
-| Home count lines with more than one | The mockups show one name under Missing prices and Incomplete recipes ("Egg white"). What the line says when two or more are missing (first name, "and 2 more", or a count) is to agree before M6 builds Home |
 | Noto Sans ₦ and tabular figures | Check on Keside's iPhone in M3; again on her phone and laptop in Hardening |
 
 ---
