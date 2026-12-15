@@ -65,7 +65,7 @@ A recipe scaling and costing app for home bakers and small bakeries. A baker sav
 - **One app, three sizes** (details in F9):
   - **Laptop (1024px and up):** a dashboard. A sidebar on the left (New, Home, Recipes, Ingredients, Settings), the page in a white panel beside it. Lists are tables; a recipe shows its ingredients and costs side by side.
   - **Tablet (768–1023px):** the sidebar shrinks to an icon rail.
-  - **Phone (under 768px):** the bottom tab bar (Home · Recipes · + · Ingredients · Settings), cards instead of tables, sheets from the bottom.
+  - **Phone (under 768px):** the bottom tab bar (Home · Recipes · Ingredients · Settings) with a floating + above it, cards instead of tables, sheets from the bottom.
 - **The layout is taken from a reference dashboard (Tooclear), not its look.** Colours, type and components stay the Butterlogs design system.
 - **Works fully offline** on every device, including adding and editing. Changes sync when the device is back online.
 - **First sign-in needs internet.** After that, the app works without a connection.
@@ -251,7 +251,7 @@ Adding an ingredient and saying what she paid for it are two steps (agreed 25 Oc
 - **A box she has to fill in** (a line amount, a section name, an overhead ₦, or a fixed profit or set price) stops Next or Save: every empty one gets a red outline, the cursor goes to the first, and the bar says "Fill in the boxes marked in red." Each outline goes as she types (agreed 27 Oct 2026).
 - **Edit recipe is one page** with collapsible sections (Basics, Ingredients, Overhead & price). Closing with unsaved changes asks "Discard changes?".
 - **The recipe "…" menu:** Edit recipe · Change category · Delete recipe. On laptop, Edit recipe is a button in the page header, so the menu holds Change category · Delete recipe.
-- **New recipe starts from the New menu** (sidebar New on laptop, the tab bar + on phones) or the "New recipe" button on Recipes.
+- **New recipe starts from the New menu** (sidebar New on laptop, the floating + on phones) or the "New recipe" button on Recipes.
 - **Deleting a recipe** asks first.
 - **Deleting a recipe used inside other recipes:**
   - The app warns and lists them.
@@ -359,16 +359,17 @@ The app is one responsive web app. The design system's AppShell, Sidebar and Tab
 
 | | Laptop (1024px and up) | Tablet (768–1023px) | Phone (under 768px) |
 |---|---|---|---|
-| Navigation | Sidebar: Butterlogs · **New** · Home · Recipes · Ingredients · Settings; sync status and the business at the bottom | The sidebar as an icon rail | Tab bar: Home · Recipes · **+** · Ingredients · Settings |
+| Navigation | Sidebar: Butterlogs · **New** · Home · Recipes · Ingredients · Settings; sync status and the business at the bottom | The sidebar as an icon rail | Tab bar: Home · Recipes · Ingredients · Settings; a floating **+** above it, bottom right, on Home, Recipes and Ingredients |
 | Page | A white panel beside the sidebar; one centred column (max 1,040px; forms and Settings 640px) | The same panel | Full width, 16px margins |
 | Recipes and Ingredients lists | Tables (sortable; extra columns from 1,280px) | Tables with fewer columns | Cards |
 | A recipe | Ingredients and costs side by side | Ingredients / Costs tabs | Ingredients / Costs tabs |
-| Editing (edit or new ingredient, add ingredients to a recipe, changes waiting to sync) | A side panel on the right; the page narrows beside it from 1,280px, and the panel slides over it below that | Side panel over the page | Sheet from the bottom |
+| Editing (edit or new ingredient, add ingredients to a recipe, changes waiting to sync) | A side panel that slides over the page from the right, with the rest of the window dimmed; the page doesn't narrow | Side panel over the page | Sheet from the bottom |
 | Quick choices (New menu, recipe menu, category, a Settings field) | Small centred dialog | Small centred dialog | Sheet from the bottom |
 
-- **New** (the sidebar button or the tab bar +) opens one small menu: **New recipe** · **New ingredient**. It replaces the "+" button on the Recipes and Ingredients tabs.
+- **New** (the sidebar button or the floating + on phones) opens one small menu: **New recipe** · **New ingredient**.
+  - The floating + shows on Home, Recipes and Ingredients. Not on Settings and its pages, a recipe, an empty list, the new-business Home or in flows: those have their own buttons (15 Dec 2026).
 - **No grab-handle trays on laptop.** The bottom sheet is a phone pattern; on laptop the same component opens as a side panel or a centred dialog (design system: BottomSheet).
-- **The side panel keeps the table usable** (*IngredientSheetLaptop*): the row being edited stays highlighted, and clicking another row switches the panel to it. With unsaved changes, "Discard changes?" comes first.
+- **The side panel** (*IngredientSheetLaptop*) floats over the page; the rest of the window, sidebar included, is dimmed behind it. The row being edited stays highlighted under the dimming. To edit another row she closes the panel (×, a click outside or Escape) and picks it; with unsaved changes, "Discard changes?" comes first (15 Dec 2026).
 - **The sidebar can collapse** to the icon rail on laptop; the choice is remembered on that device only.
 - **Settings** (*SettingsLaptop / Settings*): one page of grouped rows.
   - Business: name, currency, default pricing
@@ -389,7 +390,7 @@ The app is one responsive web app. The design system's AppShell, Sidebar and Tab
 
 **Acceptance**
 - At 1440, 1024, 834 and 390px wide every screen matches its mockup's layout: sidebar, rail or tab bar as above, with no sideways scrolling of the page.
-- New opens the same menu from the sidebar and from the tab bar.
+- New opens the same menu from the sidebar and from the floating +.
 - Resizing a laptop window across 1024px and 768px switches between sidebar, rail and tab bar without losing what's on screen (a scaled recipe stays scaled).
 
 ### F10. Home
@@ -400,12 +401,18 @@ The first page after sign-in. Everything on it is worked out from data already o
   1. Business set up (done at sign-up)
   2. Add your ingredients (current step, with an "Add ingredients" button)
   3. Add your first recipe
+  - A progress bar under the title says how far she is ("1 of 3 done"). Under the button, a note says the overhead items are already set up (15 Dec 2026).
   - A step is done when it has happened: one ingredient with a price; one saved recipe. When all are done, the checklist goes away for good: the device remembers it's finished, so deleting her only recipe later doesn't bring it back (agreed 5 Nov 2026). A device without the flag works it out from the data, so a new laptop doesn't show it to a business that's already set up.
 - **After that** (*HomeLaptop / Home*):
-  - **Four counts**, each a link: Recipes · Ingredients · Missing prices · Incomplete recipes.
-  - **Needs attention:** every ingredient without a price and every deleted ingredient or sub-recipe still used in a recipe, each with its fix ("Add price", "Open recipe"). When there's nothing: "Nothing needs attention."
-  - **Recently edited recipes:** the last 3–5, by `updated_at`, with yield and total cost.
-  - **Recently changed prices:** the last 5 ingredients by `price_updated_at`, with the pack price and cost per unit.
+  - **Four counts**, each a link: Recipes · Ingredients · Missing prices · Incomplete recipes. Each has a line under it saying what the number means (15 Dec 2026):
+    - Recipes: how many are fully costed ("7 fully costed")
+    - Ingredients: how many have a price ("46 priced")
+    - Missing prices: the ingredient's name ("Egg white"); at zero, "Nothing to fix"
+    - Incomplete recipes: the recipe's name ("Salted Caramel Cake"); at zero, "All complete"
+    - Missing prices and Incomplete recipes have a small warning icon.
+  - **Needs attention:** every ingredient without a price and every deleted ingredient or sub-recipe still used in a recipe, each with its fix ("Add price", "Open recipe"). When there's nothing: "All caught up" (15 Dec 2026).
+  - **Recently edited recipes:** the last 3–5, by `updated_at`, with yield and total cost, and a link to all recipes.
+  - **Recently changed prices:** the last 5 ingredients by `price_updated_at`, with the pack price and cost per unit, and a link to all ingredients.
 - **Drafts aren't on Home:** they don't count in Recipes or Incomplete recipes and aren't listed under Recently edited (agreed 5 Nov 2026). She finds them on the Recipes list.
 - **Laptop:** the counts in a row of four, then two columns (needs attention and recent recipes on the left, recent prices on the right). **Phone:** the same blocks stacked.
 
@@ -745,7 +752,7 @@ Exactly one of `ingredient_id` and `sub_recipe_id` is set (server check). Deleti
 | M3 | **Foundation and getting started:** `tokens.css` from `tokens.json`, global styles, the components these screens use, money format and pricing maths; Welcome, sign up and log in with an email code, Setup, Install guide, empty Recipes, tab bar | On Keside's iPhone, a new user signs up with an email code and reaches the empty Recipes screen with five overhead items; ₦ and tabular figures render |
 | M4 | **Ingredients:** units and cost-per-unit maths; list, search, ingredient sheet (add/edit), Restock, delete-in-use warning, empty state | On Keside's iPhone, offline, Flour at ₦15,000 / 12.5 kg shows "₦1.20 / g"; missing and ₦0 behave differently |
 | M5 | **Create recipes:** line, sub-recipe, overhead and total maths, loop check; new recipe steps 1–3, category sheet, add-ingredients sheet; Recipes list with chips | On Keside's iPhone, Vanilla Cake made offline shows ₦10,287 on its card and syncs |
-| M6 | **Keep-alive and the responsive shell** (5 Nov 2026: the app became a responsive web app). Keep-alive route, `heartbeat` table, keep-alive user, Vercel Cron and GitHub Action (section 5). Breakpoint tokens; AppShell (sidebar, rail, tab bar with Home and +), New menu, sheets that open as a side panel or centred dialog on laptop, DataTable. The screens built in M3–M5 at every size: sign-in and Setup, Recipes and Ingredients as tables with the side panel, the new recipe flow. Home (F10): the setup checklist, where setup now lands, and the overview | Calling `/api/keep-alive` with the secret returns ok for both, and without it returns 401; on Keside's iPhone and laptop, every M3–M5 screen matches its mockup at 1440, 1024, 834 and 390px, a new user lands on Home with the checklist, and Home counts match the data |
+| M6 | **Keep-alive and the responsive shell** (5 Nov 2026: the app became a responsive web app). Keep-alive route, `heartbeat` table, keep-alive user, Vercel Cron and GitHub Action (section 5). Breakpoint tokens; AppShell (sidebar, rail, tab bar with Home, floating +), New menu, sheets that open as a side panel or centred dialog on laptop, DataTable. The screens built in M3–M5 at every size: sign-in and Setup, Recipes and Ingredients as tables with the side panel, the new recipe flow. Home (F10): the setup checklist, where setup now lands, and the overview | Calling `/api/keep-alive` with the secret returns ok for both, and without it returns 401; on Keside's iPhone and laptop, every M3–M5 screen matches its mockup at 1440, 1024, 834 and 390px, a new user lands on Home with the checklist, and Home counts match the data |
 | M7 | **Recipe screen (the calculator):** scaling maths; scale bar, side by side on laptop and Ingredients/Costs tabs below 1024px, sub-recipe inline, stat tiles, incomplete banner, saved toast | On Keside's iPhone and laptop, the Vanilla Cake fixtures show on screen; editing overhead doesn't change the saved recipe |
 | M8 | **Change and delete recipes:** "…" menu (Edit as a header button on laptop), Edit recipe with Discard, delete flows | An edit made offline syncs; deleting a sub-recipe in use marks its users incomplete |
 | M9 | **Settings and sync:** Settings, overhead items, categories, sign out (both variants), sync status (sidebar and pill) and sheet, loading, dark mode | The sign-out warning appears with changes waiting; every screen is checked in dark mode |
@@ -846,13 +853,15 @@ From her sheet's Vanilla Cake and Ingredients tabs (`tests/fixtures/vanilla-cake
 | Build order | Vertical slices from M3: each milestone builds its own components, maths and screens and is checked on a real iPhone (changed 19 Oct 2026, replacing "all components, then all maths, then screens") |
 | Drag to reorder | dnd-kit (changed 27 Oct 2026 from our own code, which failed when dragging a lower line up) |
 | Layout | Responsive web app (5 Nov 2026, replacing "built for phones"): dashboard with a sidebar on laptop, icon rail on tablet, tab bar on phones. Layout inspired by Tooclear; look stays the design system. Every rule above still applies at every size |
-| Phone tabs | Home · Recipes · + · Ingredients · Settings; the + opens the New menu (5 Nov 2026) |
+| Phone tabs | Home · Recipes · Ingredients · Settings, with a floating + above them on Home, Recipes and Ingredients that opens the New menu (15 Dec 2026, replacing the + in the middle of the tab bar from 5 Nov; follows the updated design system) |
 | Home | An overview worked out from existing data: setup checklist, then counts, needs attention, recent recipes and prices. Setup lands here, not on Recipes. All of it is built in M6. The checklist stays gone once finished, remembered on each device (5 Nov 2026) |
 | Theme | Follows the device; no switch in the MVP (5 Nov 2026) |
 | Pop-ups on laptop | No phone-style trays. Editing opens a side panel on the right; quick choices a small centred dialog; confirmations a centred dialog. Phones keep bottom sheets (5 Nov 2026) |
 | Keep-alive | Built now (M6), not in Hardening: a route that writes to Supabase and syncs once with PowerSync, called daily by Vercel Cron and a GitHub Action (5 Nov 2026) |
 | Markup on the recipe screen | Not a row, for any method; it only shows as the Markup method's percentage. Price, profit, margin and per piece are shown (5 Nov 2026) |
 | Drafts on Home | Not counted and not listed under Recently edited; they stay on the Recipes list (5 Nov 2026) |
+| Side panel on laptop | Always floats over the page with the rest of the window dimmed; the page never narrows. To edit another row she closes the panel first (15 Dec 2026, replacing "narrows from 1,280px; clicking another row switches"; follows the updated design system) |
+| Home details | Each count has a line saying what it means; "All caught up" when nothing needs attention; the checklist has a progress bar (15 Dec 2026, from the updated design system) |
 | Restock on laptop | Opens in the same side panel as the ingredient, replacing it, with a back arrow (no mockup; 5 Nov 2026) |
 | Laptop mockups drawn from the old PRD | Sign-in and the ingredient panel keep email codes and Restock; only the mockups' layout is used (5 Nov 2026) |
 
@@ -865,6 +874,7 @@ From her sheet's Vanilla Cake and Ingredients tabs (`tests/fixtures/vanilla-cake
 | App icon and logo | To design. The name is set in Noto Sans Bold until then |
 | Highlight old prices | Not in the MVP. Later: "updated" turns red after a set time |
 | Swipe down to close sheets | Not in the MVP (close button and tapping outside). Add Vaul if she misses it |
+| Home count lines with more than one | The mockups show one name under Missing prices and Incomplete recipes ("Egg white"). What the line says when two or more are missing (first name, "and 2 more", or a count) is to agree before M6 builds Home |
 | Noto Sans ₦ and tabular figures | Check on Keside's iPhone in M3; again on her phone and laptop in Hardening |
 
 ---

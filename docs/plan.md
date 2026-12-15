@@ -353,15 +353,16 @@ Component rules (all slices): `href` → `next/link`, `onClick` → `<button>`, 
 - [ ] `npm run tokens` from the new `tokens.json` (breakpoints 768, 1024, 1280)
 - [ ] AppShell: sidebar from 1024px, icon rail 768–1023px, tab bar under 768px; resizing keeps what's on screen
 - [ ] Sidebar: Butterlogs · New · Home · Recipes · Ingredients · Settings; sync status and the business at the bottom (the business opens Settings); collapses to the rail, remembered on that device
-- [ ] TabBar: Home · Recipes · + · Ingredients · Settings
-- [ ] New menu (centred dialog on laptop, sheet on phones): New recipe · New ingredient; replaces the FAB on Recipes and Ingredients
-- [ ] BottomSheet: a sheet on phones; on laptop and tablet a side panel (editing) or a small centred dialog (quick choices, confirmations), no grab handle
+- [ ] TabBar (updated 15 Dec): flat and solid along the bottom edge, Home · Recipes · Ingredients · Settings; the open tab shows a hand-made filled icon and a bold label, no caramel; egg icon for Ingredients
+- [ ] FAB: the floating + on Home, Recipes and Ingredients opens the New menu (the M4/M5 FABs on Recipes and Ingredients now open it too); not on empty lists or the new-business Home
+- [ ] New menu (centred dialog on laptop, sheet on phones): New recipe · New ingredient
+- [ ] BottomSheet: a sheet on phones; on laptop and tablet a side panel that floats over the page with the window dimmed (editing), or a small centred dialog (quick choices, confirmations), no grab handle
 - [ ] DataTable: sortable columns, extra columns from 1,280px, fewer on tablet
 
 **Screens built in M3–M5, at every size**
 - [ ] Welcome, the email and code screens, Setup: one centred column, no sidebar or tab bar
 - [ ] *IngredientsLaptop*: table (A to Z, "add price" on missing prices, search); cards stay on phones
-- [ ] *IngredientSheetLaptop*: side panel with the row highlighted, clicking another row switches to it, "Discard changes?" first when there are unsaved edits; Restock replaces the ingredient in the same panel, with a back arrow (open question 7)
+- [ ] *IngredientSheetLaptop*: side panel over the page with the row highlighted under the dimming; to edit another row she closes the panel first, with "Discard changes?" when there are unsaved edits; Restock replaces the ingredient in the same panel, with a back arrow (open question 7)
 - [ ] *DeleteIngredientLaptop*: centred dialog
 - [ ] *RecipesLaptop* / *RecipesTablet*: table with category chips and search; drafts as rows with the "Draft" tag
 - [ ] *NewRecipe1–3Laptop*: the sidebar stays, the flow takes over the page (640px column); phones hide the tab bar
@@ -369,12 +370,12 @@ Component rules (all slices): `href` → `next/link`, `onClick` → `<button>`, 
 - [ ] Empty states at every size
 
 **Home**
-- [ ] *HomeStartLaptop* / *HomeStart*: SetupChecklist (business set up · add your ingredients · add your first recipe), each step done when it has happened
+- [ ] *HomeStartLaptop* / *HomeStart*: SetupChecklist (business set up · add your ingredients · add your first recipe) with its progress bar ("1 of 3 done") and the overhead note, each step done when it has happened
 - [ ] Once all three are done, a "checklist finished" flag on that device keeps it gone; without the flag it's worked out from the data
 - [ ] Setup and sign-in land on Home; Install guide offered on phones only
-- [ ] *HomeLaptop* / *Home*: four counts as StatTiles (Recipes · Ingredients · Missing prices · Incomplete recipes), each a link; drafts not counted
-- [ ] Needs attention: ingredients without a price, deleted ingredients or sub-recipes still in use, each with its fix; "Nothing needs attention."
-- [ ] Recently edited recipes (3–5) and recently changed prices (5); no drafts; recipes open the recipe from M7, as on the Recipes list
+- [ ] *HomeLaptop* / *Home*: four counts as StatTiles (Recipes · Ingredients · Missing prices · Incomplete recipes), each a link with a line saying what it means, warning icon on the two problem counts; drafts not counted (what the line says for two or more: PRD open items)
+- [ ] Needs attention: ingredients without a price, deleted ingredients or sub-recipes still in use, each with its fix; "All caught up"
+- [ ] Recently edited recipes (3–5) and recently changed prices (5), each with an "All" link; no drafts; recipes open the recipe from M7, as on the Recipes list
 - [ ] Laptop: counts in a row, then two columns; phone: stacked
 
 **Checks**

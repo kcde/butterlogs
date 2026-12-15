@@ -7,7 +7,7 @@ A responsive web app for bakers (a dashboard on laptop, an icon rail on tablet, 
 - **`docs/prd.md` is the source of truth** for features, rules, calculations, data model, sync, the build plan and test fixtures. Read only the sections the current task needs, not the whole file every time.
 - **`docs/plan.md`** breaks each milestone into tasks and tracks progress. Check its Status table to see where we are.
 - **Design system:** https://claude.ai/artifact/7H2cKYXx1qJq2PuN1V6Wa2
-  - tokens (including breakpoints), 42 components with props in `components/index.d.ts`, `bundle.css`
+  - tokens (including breakpoints), 44 components with props in `components/index.d.ts`, `bundle.css`
   - `screen-patterns.md`
   - `building-in-code.md`: follow it for folder layout and conventions
 - **Mockups:** https://claude.ai/artifact/JChFePQ5mcTiZAVG4XScWw
