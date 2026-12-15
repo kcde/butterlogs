@@ -373,7 +373,7 @@ Component rules (all slices): `href` → `next/link`, `onClick` → `<button>`, 
 - [ ] *HomeStartLaptop* / *HomeStart*: SetupChecklist (business set up · add your ingredients · add your first recipe) with its progress bar ("1 of 3 done") and the overhead note, each step done when it has happened
 - [ ] Once all three are done, a "checklist finished" flag on that device keeps it gone; without the flag it's worked out from the data
 - [ ] Setup and sign-in land on Home; Install guide offered on phones only
-- [ ] *HomeLaptop* / *Home*: four counts as StatTiles (Recipes · Ingredients · Missing prices · Incomplete recipes), each a link with a line saying what it means, warning icon on the two problem counts; drafts not counted; with more than one: "Egg white and 2 more"
+- [ ] *HomeLaptop* / *Home*: four counts as StatTiles (Recipes · Ingredients · Missing prices · Incomplete recipes), each a link with a line saying what it means, warning icon on the two problem counts; drafts not counted; with more than one: "Egg white and 2 more", the first name as it appears on the Ingredients or Recipes list
 - [ ] Needs attention: ingredients without a price, deleted ingredients or sub-recipes still in use, each with its fix; "All caught up"
 - [ ] Recently edited recipes (3–5) and recently changed prices (5), each with an "All" link; no drafts; recipes open the recipe from M7, as on the Recipes list
 - [ ] Laptop: counts in a row, then two columns; phone: stacked
