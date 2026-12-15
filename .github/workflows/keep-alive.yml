@@ -1,0 +1,28 @@
+# The keep-alive's backup scheduler (PRD §5). Vercel Cron calls the same route
+# at 06:00 UTC; this runs about 12 hours later, so a skipped day on either side
+# still leaves one call. Needs the repository secrets KEEPALIVE_URL (the
+# production address of /api/keep-alive) and CRON_SECRET (the same value as on
+# Vercel). GitHub stops schedules in public repos after 60 quiet days: keep the
+# repo private.
+name: Keep-alive
+
+on:
+  schedule:
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call /api/keep-alive
+        env:
+          KEEPALIVE_URL: ${{ secrets.KEEPALIVE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          curl --fail-with-body --silent --show-error --max-time 60 \
+            --header "Authorization: Bearer $CRON_SECRET" \
+            "$KEEPALIVE_URL"

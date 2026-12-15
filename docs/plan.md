@@ -344,10 +344,10 @@ Component rules (all slices): `href` → `next/link`, `onClick` → `<button>`, 
 
 **Keep-alive**
 - [ ] Migration: `heartbeat` table (RLS on, no policies, not in the sync streams)
-- [ ] Keep-alive Supabase user, in no business; `CRON_SECRET`, `SUPABASE_SERVICE_ROLE_KEY`, `KEEPALIVE_EMAIL`, `KEEPALIVE_PASSWORD` in `.env.local` and Vercel (Keside)
-- [ ] `GET /api/keep-alive`: secret check (401 otherwise) → heartbeat upsert → one PowerSync sync request as the keep-alive user → `{ supabase, powersync, at }`; a failed step goes to Sentry with its name
-- [ ] Vercel Cron in `vercel.json` and a scheduled GitHub Action, about 12 hours apart
-- [ ] Tests: 401 without the secret, ok with it
+- [ ] Keep-alive Supabase user, in no business; `CRON_SECRET`, `KEEPALIVE_EMAIL`, `KEEPALIVE_PASSWORD` in `.env.local` and Vercel (`SUPABASE_SECRET_KEY` is already there); `CRON_SECRET` and `KEEPALIVE_URL` as GitHub repository secrets (Keside)
+- [x] `GET /api/keep-alive`: secret check (401 otherwise) → heartbeat upsert → one PowerSync sync request as the keep-alive user → `{ supabase, powersync, at }`; a failed step goes to Sentry with its name
+- [x] Vercel Cron in `vercel.json` and a scheduled GitHub Action, about 12 hours apart
+- [x] Tests: 401 without the secret, ok with it
 
 **Tokens and shell**
 - [ ] `npm run tokens` from the new `tokens.json` (breakpoints 768, 1024, 1280)

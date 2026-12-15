@@ -499,14 +499,15 @@ All calculations run on the device in one pure TypeScript module (`lib/calc`), s
 **Keep-alive** (built in M6)
 - **Route:** `GET /api/keep-alive`, server-only, protected by a secret (`Authorization: Bearer $CRON_SECRET`; anything else gets 401).
 - **What it does, in order:**
-  1. **Supabase:** upserts one row in a `heartbeat` table (`id` text primary key = `'daily'`, `beat_at` timestamptz) using the service-role key on the server. A real write, not just a page load. `heartbeat` is not synced by PowerSync and has RLS on with no policies, so the app can't read or write it.
+  1. **Supabase:** upserts one row in a `heartbeat` table (`id` text primary key = `'daily'`, `beat_at` timestamptz) using the server's secret key (`SUPABASE_SECRET_KEY`). A real write, not just a page load. `heartbeat` is not synced by PowerSync and has RLS on with no policies, so the app can't read or write it.
   2. **PowerSync:** signs in a dedicated `keepalive@…` Supabase user with a password (env), gets its access token and makes one real sync request to the PowerSync instance, then closes it. This user is not a member of any business, so it syncs nothing. (The app itself has no passwords; Supabase still allows password sign-in for this user, as the database tests do.)
   3. **Returns** `{ supabase: "ok", powersync: "ok", at }`, or a 500 with which step failed.
 - **Failures** are reported to Sentry with the step name, so a failed day is never silent.
 - **Two schedulers, once a day each, about 12 hours apart:**
   - Vercel Cron in `vercel.json` (Hobby allows one run a day; timing can drift up to an hour). Vercel sends `CRON_SECRET` itself.
   - A scheduled GitHub Action in the (private) repo that calls the same route with the secret. A backup if Vercel skips a day; GitHub disables schedules in public repos after 60 days of no activity, so keep the repo private.
-- **Env vars:** `CRON_SECRET`, `SUPABASE_SERVICE_ROLE_KEY`, `KEEPALIVE_EMAIL`, `KEEPALIVE_PASSWORD`, plus the existing Supabase and PowerSync URLs. Never exposed to the browser.
+- **Env vars:** `CRON_SECRET`, `KEEPALIVE_EMAIL`, `KEEPALIVE_PASSWORD`, plus the existing `SUPABASE_SECRET_KEY` and the Supabase and PowerSync URLs. Never exposed to the browser. The GitHub Action also needs `KEEPALIVE_URL` (the production address of the route) as a repository secret.
+- **The PowerSync request** is the one the app's client opens (`POST /sync/stream` with the user's token), read up to its first line and then closed.
 
 ---
 
