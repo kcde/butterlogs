@@ -340,7 +340,7 @@ Component rules (all slices): `href` → `next/link`, `onClick` → `<button>`, 
 
 **PRD:** §5 (keep-alive), F1, F3, F4, F5 (layouts), F9, F10. **Screens:** Sidebar, TabBar, NewMenuLaptop / NewMenu, WelcomeLaptop, SignUpLaptop / LogInLaptop (layout only: email codes stay), SetupLaptop, IngredientsLaptop, IngredientSheetLaptop (layout only: Restock stays), DeleteIngredientLaptop, RecipesLaptop, RecipesTablet, NewRecipe1–3Laptop, AddIngredientsLaptop, HomeStartLaptop / HomeStart, HomeLaptop / Home, HomeDarkLaptop, LoadingLaptop (placeholder rows).
 
-**Components** (first needed here): AppShell, Sidebar, DataTable, SetupChecklist, ListGroup (StatTile is from M5); TabBar and BottomSheet updated to their new versions
+**Components** (first needed here): AppShell, Sidebar, DataTable, SetupChecklist, ListGroup, ActionSheet, Logo (StatTile is from M5); TabBar and BottomSheet updated to their new versions
 
 **Keep-alive**
 - [ ] Migration: `heartbeat` table (RLS on, no policies, not in the sync streams)
@@ -358,6 +358,8 @@ Component rules (all slices): `href` → `next/link`, `onClick` → `<button>`, 
 - [ ] New menu (centred dialog on laptop, sheet on phones): New recipe · New ingredient
 - [ ] BottomSheet: a sheet on phones; on laptop and tablet a side panel that floats over the page with the window dimmed (editing), or a small centred dialog (quick choices, confirmations), no grab handle
 - [ ] DataTable: sortable columns, extra columns from 1,280px, fewer on tablet
+- [ ] Logo (added 15 Dec): the butter pat mark as inline SVG in `currentColor`, the name as live text; the mark on Welcome and the sign-in screens, the mark and name at the top of the sidebar (a link to Home)
+- [ ] App icons and favicon from the design system replace the placeholder "B" (`public/icons`, the manifest, `apple-touch-icon`)
 
 **Screens built in M3–M5, at every size**
 - [ ] Welcome, the email and code screens, Setup: one centred column, no sidebar or tab bar

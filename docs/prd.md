@@ -863,6 +863,7 @@ From her sheet's Vanilla Cake and Ingredients tabs (`tests/fixtures/vanilla-cake
 | Side panel on laptop | Always floats over the page with the rest of the window dimmed; the page never narrows. To edit another row she closes the panel first (15 Dec 2026, replacing "narrows from 1,280px; clicking another row switches"; follows the updated design system) |
 | Home details | Each count has a line saying what it means (with more than one missing: "Egg white and 2 more", the first name as it appears on the Ingredients or Recipes list); "All caught up" when nothing needs attention; the checklist has a progress bar (15 Dec 2026, from the updated design system) |
 | Restock on laptop | Opens in the same side panel as the ingredient, replacing it, with a back arrow (no mockup; 5 Nov 2026) |
+| Logo and app icon | The design system's butter pat mark: the mark on the sign-in screens, the mark and name at the top of the sidebar, and its app icons and favicon in place of the placeholder "B". Built in M6 (15 Dec 2026, closing the open item) |
 | Laptop mockups drawn from the old PRD | Sign-in and the ingredient panel keep email codes and Restock; only the mockups' layout is used (5 Nov 2026) |
 
 ---
@@ -871,7 +872,6 @@ From her sheet's Vanilla Cake and Ingredients tabs (`tests/fixtures/vanilla-cake
 
 | Item | Proposed |
 |---|---|
-| App icon and logo | To design. The name is set in Noto Sans Bold until then |
 | Highlight old prices | Not in the MVP. Later: "updated" turns red after a set time |
 | Swipe down to close sheets | Not in the MVP (close button and tapping outside). Add Vaul if she misses it |
 | Noto Sans ₦ and tabular figures | Check on Keside's iPhone in M3; again on her phone and laptop in Hardening |
